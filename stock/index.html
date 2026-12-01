@@ -812,7 +812,7 @@ html,body{ overflow:hidden; }
   <body>
     <div class="topbar">
       <div class="topbar-left">Stock Maker3</div>
-      <div class="topbar-right">버전 <span id="buildVersion">2026년 11월 17일 - 2</span></div>
+      <div class="topbar-right">버전 <span id="buildVersion">2026년 12월 1일 - 2</span></div>
     </div>
     <div class="app">
       <div class="preview">
@@ -1278,7 +1278,7 @@ window.CB3_LOCAL_STATE_EXTRA = function () {
   return { tpl: t };
 };
     </script>
-    <script src="../app.js?v=2026년 11월 17일 - 2"></script>
+    <script src="../app.js?v=2026년 12월 1일 - 2"></script>
     <script>
 /* ===== Stock Maker3: 프리셋 1~10 → stockmaker3 카드 1~10 렌더/캡처 =====
    coinbreaker의 기존 프리셋 클릭 로직(doGenerate/크롭 캡처)은 코인 선물 카드
@@ -1904,13 +1904,14 @@ window.CB3_LOCAL_STATE_EXTRA = function () {
     activePreset = { presetId, btn, data };
     fillPresetCaption(presetId, data.rate);
     captureAndCopy();
-    // 프리셋을 눌러도 양식 칸에 커서를 두지 않습니다(사용자 요청으로 정지). 휠로 양식 바꾸기는 그대로 동작합니다.
+    // 프리셋을 눌러도 양식 칸에 커서를 두지 않습니다(사용자 요청으로 정지). 양식 바꾸기는 Shift+휠로만 합니다.
   }
 
   document.addEventListener(
     "wheel",
     (ev) => {
-      if (!activePreset) return;
+      // Shift 키를 누른 채 휠을 돌릴 때만 양식 번호를 바꿉니다. 그냥 휠은 화면 스크롤 그대로입니다.
+      if (!activePreset || !ev.shiftKey) return;
       const inp = document.getElementById(`inpSm3Tpl${activePreset.presetId}`);
       if (!inp) return;
       const over = ev.target.closest && (ev.target === inp || ev.target.closest(".preset-grid"));
@@ -1919,7 +1920,10 @@ window.CB3_LOCAL_STATE_EXTRA = function () {
       const now = Date.now();
       if (now - lastWheelStep < 60) return;
       lastWheelStep = now;
-      const dir = ev.deltaY > 0 ? 1 : -1;
+      // Shift+휠은 브라우저에 따라 가로 스크롤(deltaX)로 들어오므로 둘 다 봅니다.
+      const delta = ev.deltaY || ev.deltaX;
+      if (!delta) return;
+      const dir = delta > 0 ? 1 : -1;
       let t = clampTpl(inp.value, Number(activePreset.presetId)) + dir;
       if (t > 104) t = 1;
       if (t < 1) t = 104;
