@@ -2,11 +2,11 @@
 (() => {
   // 빌드 버전(로컬에서 index.html을 바로 열어도 표시되도록 코드에 내장)
   // 수정할 때마다 값을 갱신합니다. 포맷: YYYYMMDD-HHMMSS
-  const BUILD_VERSION = "2026년 12월 1일 - 2";
+  const BUILD_VERSION = "2026년 12월 21일 - 2";
 
-  const SUPABASE_URL = "https://onudikupmynqtirkmmlc.supabase.co";
+  const SUPABASE_URL = "https://fwbxovdbeassazvhiazn.supabase.co";
   const SUPABASE_ANON_KEY =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9udWRpa3VwbXlucXRpcmttbWxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0ODk0MDIsImV4cCI6MjEwNTA2NTQwMn0.HyT8vGYXwvoL0NK4Ip2VVYTZ4PtVhDWPL7_E6QnpA44";
+    "sb_publishable_rtKQsJiDE2KNBmrL7lgAlQ_Nc3bWt5y";
   const SUPABASE_TABLE = "cb3_coinbreaker_state";
 
   // 새 독립 페이지(예: supply 복제)를 추가할 때는 폴더 이름을 아래 두 목록 중
