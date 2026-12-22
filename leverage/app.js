@@ -2,7 +2,7 @@
 (() => {
   // 빌드 버전(로컬에서 index.html을 바로 열어도 표시되도록 코드에 내장)
   // 수정할 때마다 값을 갱신합니다. 포맷: YYYYMMDD-HHMMSS
-  const BUILD_VERSION = "2026년 12월 21일 - 2";
+  const BUILD_VERSION = "2026년 12월 22일 - 2";
 
   const SUPABASE_URL = "https://fwbxovdbeassazvhiazn.supabase.co";
   const SUPABASE_ANON_KEY =
@@ -883,13 +883,13 @@
     return head + randInt(0, step - 1);
   }
 
+  // 진입가 랜덤 범위는 기준 진입가에서 ±0.02로 고정합니다. (진입가는 100000배 정수라 ±0.02 = ±2000)
+  const ENTRY_RANDOM_GAP_INT = 2000;
+
   function randomEntryFromBase(entryBaseText) {
     const baseInt = parseEntryToInt(entryBaseText);
     if (baseInt == null) return String(entryBaseText || "").trim();
-    const { decimalPlace, gap, entryZeroProb } = getEntryVariationCfg();
-    const step = Math.pow(10, 5 - decimalPlace);
-    const shifted = Math.max(0, baseInt + randInt(-gap, gap) * step);
-    const finalInt = applyPriceTailVariation(shifted, decimalPlace, entryZeroProb);
+    const finalInt = Math.max(0, baseInt + randInt(-ENTRY_RANDOM_GAP_INT, ENTRY_RANDOM_GAP_INT));
     return entryIntToText(finalInt);
   }
 
